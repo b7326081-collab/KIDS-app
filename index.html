@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بچوں کی ایپ</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 10px;
+    background: linear-gradient(180deg, #81d4fa, #fff59d, #f8bbd0);
+    min-height: 100vh;
+  }
+  h1 { color: #d81b60; font-size: 36px; text-shadow: 2px 2px #fff; }
+  button {
+    font-size: 26px;
+    margin: 6px;
+    padding: 12px 18px;
+    border-radius: 20px;
+    border: 3px solid white;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.25);
+  }
+  #items button:nth-child(4n+1) { background: #ef5350; }
+  #items button:nth-child(4n+2) { background: #ab47bc; }
+  #items button:nth-child(4n+3) { background: #29b6f6; }
+  #items button:nth-child(4n+4) { background: #66bb6a; }
+  .tab { background: #ff7043; font-size: 28px; }
+  #box {
+    margin: 15px auto;
+    width: 280px;
+    padding: 10px;
+    background: white;
+    border-radius: 30px;
+    border: 5px dashed #ff9800;
+    color: #3949ab;
+  }
+  #pic { font-size: 90px; }
+  #big { font-size: 60px; }
+  #spell { font-size: 34px; color: #e53935; letter-spacing: 6px; }
+</style>
+</head>
+<body>
+<h1>⭐ بچوں کی ایپ ⭐</h1>
+<button class="tab" onclick="show('n')">ہندسے</button>
+<button class="tab" onclick="show('u')">اردو حروف</button>
+<button class="tab" onclick="show('e')">ABC</button>
+<button class="tab" onclick="show('b')">جسم</button>
+<div id="box">
+  <div id="pic">❓</div>
+  <div id="big">؟</div>
+  <div id="spell"></div>
+</div>
+<div id="items"></div>
+<script>
+var english = [
+ ['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],
+ ['E','Egg','🥚'],['F','Fish','🐟'],['G','Grapes','🍇'],['H','Hat','🎩'],
+ ['I','Ice','🧊'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],
+ ['M','Moon','🌙'],['N','Nest','🪺'],['O','Orange','🍊'],['P','Parrot','🦜'],
+ ['Q','Queen','👑'],['R','Rabbit','🐰'],['S','Sun','☀️'],['T','Tree','🌳'],
+ ['U','Umbrella','☂️'],['V','Van','🚐'],['W','Watch','⌚'],['X','Xylophone','🎹'],
+ ['Y','Yacht','⛵'],['Z','Zebra','🦓']
+];
+var body = [
+ ['سر','🧑'],['بال','💇'],['آنکھ','👁️'],['ناک','👃'],['منہ','👄'],['کان','👂'],
+ ['دانت','🦷'],['زبان','👅'],['گردن','🧣'],['کندھا','🤷'],['بازو','💪'],['ہاتھ','✋'],
+ ['انگلی','☝️'],['پیٹ','🫃'],['ٹانگ','🦵'],['پاؤں','🦶']
+];
+var urdu = 'ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ھ ء ی ے'.split(' ');
+
+function say(t, lang) {
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang = lang;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+function display(pic, big, spell, speech, lang) {
+  document.getElementById('pic').textContent = pic;
+  document.getElementById('big').textContent = big;
+  document.getElementById('spell').textContent = spell;
+  say(speech, lang);
+}
+function addButton(label, action) {
+  var b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = action;
+  document.getElementById('items').appendChild(b);
+}
+function show(kind) {
+  document.getElementById('items').innerHTML = '';
+  if (kind === 'n') {
+    for (var i = 1; i <= 100; i++) {
+      (function (n) {
+        addButton(String(n), function () { display('🔢', String(n), '', String(n), 'en-US'); });
+      })(i);
+    }
+  } else if (kind === 'e') {
+    english.forEach(function (e) {
+      addButton(e[0], function () {
+        display(e[2], e[1], e[1].toUpperCase().split('').join(' '), e[0] + ' for ' + e[1], 'en-US');
+      });
+    });
+  } else if (kind === 'u') {
+    urdu.forEach(function (c) {
+      addButton(c, function () { display('🔤', c, '', c, 'ur-PK'); });
+    });
+  } else {
+    body.forEach(function (p) {
+      addButton(p[0], function () {
+        display(p[1], p[0], p[0].split('').join(' '), p[0], 'ur-PK');
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>
